@@ -1,0 +1,15 @@
+/* ============================================================
+   TerraNote — Layout Styles (Layout.css)
+   Supplements base.css with layout-specific overrides
+   ============================================================ */
+
+/* Smooth page transition for route changes */
+.main-content {
+  animation: fadeIn var(--duration-slow) var(--ease-out) both;
+}
+
+/* Ensure main content area fills available height */
+.main-content > * {
+  animation: fadeIn var(--duration-slow) var(--ease-out) both;
+  animation-delay: 80ms;
+}

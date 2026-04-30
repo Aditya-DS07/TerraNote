@@ -1,0 +1,310 @@
+/* ============================================================
+   TerraNote — Notes Archive Styles (Notes.css)
+   Responsive grid of seed cards + fixed "new note" pillar
+   ============================================================ */
+
+/* ── Page Layout ────────────────────────────────────────────── */
+.notes-page {
+  display: flex;
+  gap: var(--space-xl);
+  max-width: var(--content-max-width);
+  animation: fadeIn var(--duration-slow) var(--ease-out) both;
+}
+
+/* ── Header ─────────────────────────────────────────────────── */
+.notes__header {
+  margin-bottom: var(--space-xl);
+}
+
+.notes__title {
+  font-size: var(--fs-2xl);
+  margin-bottom: var(--space-xs);
+}
+
+.notes__subtitle {
+  font-size: var(--fs-sm);
+  color: var(--color-text-muted);
+}
+
+/* ── Main Content Area ──────────────────────────────────────── */
+.notes__main {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ── Search / Filter Bar ────────────────────────────────────── */
+.notes__toolbar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  margin-bottom: var(--space-xl);
+}
+
+.notes__search-wrapper {
+  position: relative;
+  flex: 1;
+  max-width: 380px;
+}
+
+.notes__search-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 16px;
+  height: 16px;
+  opacity: 0.4;
+  pointer-events: none;
+  transition: opacity var(--duration-fast) var(--ease-out);
+}
+
+.notes__search-wrapper:focus-within .notes__search-icon {
+  opacity: 0.8;
+}
+
+.notes__search-input {
+  width: 100%;
+  padding: 10px 16px 10px 40px;
+  font-size: var(--fs-sm);
+  border-radius: var(--radius-pill);
+  background: rgba(30, 53, 38, 0.20);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--color-border);
+}
+
+.notes__search-input:focus {
+  border-color: var(--color-sage);
+  background: rgba(30, 53, 38, 0.30);
+}
+
+.notes__count {
+  font-size: var(--fs-xs);
+  color: var(--color-text-muted);
+  white-space: nowrap;
+  font-weight: var(--fw-medium);
+}
+
+/* ── Card Grid ──────────────────────────────────────────────── */
+.notes__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--space-lg);
+}
+
+/* ── Individual Note Card ───────────────────────────────────── */
+.notes__card {
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  text-decoration: none;
+  color: inherit;
+  min-height: 200px;
+}
+
+/* Staggered entrance animation */
+.notes__card:nth-child(1)  { animation-delay: 0ms;   }
+.notes__card:nth-child(2)  { animation-delay: 60ms;  }
+.notes__card:nth-child(3)  { animation-delay: 120ms; }
+.notes__card:nth-child(4)  { animation-delay: 180ms; }
+.notes__card:nth-child(5)  { animation-delay: 240ms; }
+.notes__card:nth-child(6)  { animation-delay: 300ms; }
+.notes__card:nth-child(7)  { animation-delay: 360ms; }
+.notes__card:nth-child(8)  { animation-delay: 420ms; }
+.notes__card:nth-child(9)  { animation-delay: 480ms; }
+.notes__card:nth-child(10) { animation-delay: 540ms; }
+
+.notes__card-title {
+  font-family: var(--font-heading);
+  font-size: var(--fs-lg);
+  color: var(--color-linen);
+  margin-bottom: var(--space-sm);
+  line-height: var(--lh-tight);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.notes__card-meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+
+.notes__card-watered {
+  font-size: var(--fs-xs);
+  color: var(--color-sage-light);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.notes__card-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--color-sage);
+  flex-shrink: 0;
+}
+
+.notes__card-preview {
+  font-size: var(--fs-sm);
+  color: var(--color-text-secondary);
+  line-height: var(--lh-relaxed);
+  flex: 1;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.notes__card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: auto;
+  padding-top: var(--space-md);
+}
+
+.notes__card-tag {
+  font-size: 10px;
+  font-weight: var(--fw-semibold);
+  color: var(--color-sage-light);
+  background: rgba(100, 126, 77, 0.12);
+  border: 1px solid rgba(100, 126, 77, 0.22);
+  padding: 2px 9px;
+  border-radius: var(--radius-pill);
+  letter-spacing: 0.03em;
+  text-transform: lowercase;
+}
+
+/* ── Empty State ────────────────────────────────────────────── */
+.notes__empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: var(--space-3xl) var(--space-xl);
+}
+
+.notes__empty-icon {
+  width: 48px;
+  height: 48px;
+  opacity: 0.2;
+  margin-bottom: var(--space-md);
+}
+
+.notes__empty-text {
+  font-size: var(--fs-md);
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-sm);
+}
+
+.notes__empty-sub {
+  font-size: var(--fs-sm);
+  color: var(--color-text-muted);
+  opacity: 0.7;
+}
+
+/* ── Right Pillar (New Note) ────────────────────────────────── */
+.notes__pillar {
+  position: sticky;
+  top: var(--space-xl);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-lg);
+  padding: var(--space-lg) var(--space-md);
+  width: 72px;
+  flex-shrink: 0;
+  align-self: flex-start;
+}
+
+.notes__new-btn {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--color-sage), var(--color-sage-light));
+  border: 2px solid rgba(245, 235, 210, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 20px rgba(100, 126, 77, 0.35),
+              inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  transition: transform var(--duration-base) var(--ease-spring),
+              box-shadow var(--duration-base) var(--ease-out);
+}
+
+.notes__new-btn:hover {
+  transform: scale(1.1) rotate(90deg);
+  box-shadow: 0 6px 28px rgba(100, 126, 77, 0.50),
+              var(--shadow-glow);
+}
+
+.notes__new-btn:active {
+  transform: scale(0.95) rotate(90deg);
+}
+
+.notes__new-icon {
+  width: 26px;
+  height: 26px;
+  filter: brightness(1.2);
+}
+
+.notes__pillar-label {
+  font-size: 10px;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  white-space: nowrap;
+}
+
+.notes__pillar-divider {
+  width: 1px;
+  flex: 1;
+  min-height: 60px;
+  background: linear-gradient(
+    to bottom,
+    var(--color-sage),
+    transparent
+  );
+  opacity: 0.3;
+}
+
+
+/* ── Responsive ─────────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .notes__grid {
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .notes-page {
+    flex-direction: column-reverse;
+  }
+
+  .notes__pillar {
+    position: fixed;
+    bottom: var(--space-xl);
+    right: var(--space-xl);
+    top: auto;
+    width: auto;
+    padding: 0;
+    z-index: 50;
+  }
+
+  .notes__pillar-label,
+  .notes__pillar-divider {
+    display: none;
+  }
+
+  .notes__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .notes__title {
+    font-size: var(--fs-xl);
+  }
+}

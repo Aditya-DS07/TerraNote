@@ -1,0 +1,555 @@
+/* ============================================================
+   TerraNote — Dashboard Styles (Dashboard.css)
+   Bento grid layout with deckled glassmorphism cards
+   ============================================================ */
+
+/* ── Page Container ─────────────────────────────────────────── */
+.dashboard {
+  max-width: var(--content-max-width);
+  animation: fadeIn var(--duration-slow) var(--ease-out) both;
+}
+
+/* ── Greeting ───────────────────────────────────────────────── */
+.dashboard__greeting {
+  margin-bottom: var(--space-xl);
+}
+
+.dashboard__greeting-text {
+  font-size: var(--fs-2xl);
+  color: var(--color-linen);
+  margin-bottom: var(--space-xs);
+}
+
+.dashboard__greeting-sub {
+  font-size: var(--fs-sm);
+  color: var(--color-text-muted);
+  font-weight: var(--fw-regular);
+  letter-spacing: 0.02em;
+}
+
+/* ── Bento Grid ─────────────────────────────────────────────── */
+.dashboard__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: auto auto;
+  gap: var(--space-lg);
+
+  /*
+      Layout map (3-column):
+      ┌────────────┬────────────┬────────────┐
+      │  Living    │   Soil     │  Graph     │
+      │  Note      │   Stats    │  Preview   │
+      ├────────────┼────────────┤  (spans 2  │
+      │  Activity  │   Daily    │   rows)    │
+      │            │   Sprout   │            │
+      └────────────┴────────────┴────────────┘
+  */
+  grid-template-areas:
+    "living   soil    graph"
+    "activity sprout  graph";
+}
+
+/* ── Card Base Extensions ───────────────────────────────────── */
+/* All dashboard cards use the global .card class from base.css
+   and add grid placement + card-specific overrides             */
+
+.dashboard__card {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Subtle parchment grain overlay for texture */
+.dashboard__card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(245, 235, 210, 0.012) 2px,
+    rgba(245, 235, 210, 0.012) 4px
+  );
+  pointer-events: none;
+  border-radius: var(--radius-deckled);
+  z-index: 0;
+}
+
+.dashboard__card > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Card Header (reusable) ─────────────────────────────────── */
+.dashboard__card-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+
+.dashboard__card-icon {
+  width: 18px;
+  height: 18px;
+  opacity: 0.5;
+  flex-shrink: 0;
+}
+
+.dashboard__card-label {
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semibold);
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+/* ── Grid Placement ─────────────────────────────────────────── */
+.dashboard__card--living   { grid-area: living;   }
+.dashboard__card--soil     { grid-area: soil;     }
+.dashboard__card--activity { grid-area: activity; }
+.dashboard__card--sprout   { grid-area: sprout;   }
+.dashboard__card--graph    { grid-area: graph;    }
+
+
+/* =============================================================
+   CARD 1: Living Note
+   ============================================================= */
+.living__title {
+  font-family: var(--font-heading);
+  font-size: var(--fs-lg);
+  color: var(--color-linen);
+  margin-bottom: var(--space-sm);
+  line-height: var(--lh-tight);
+}
+
+.living__meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+
+.living__watered {
+  font-size: var(--fs-xs);
+  color: var(--color-sage-light);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.living__watered-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-sage);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.living__snippet {
+  font-size: var(--fs-sm);
+  color: var(--color-text-secondary);
+  line-height: var(--lh-relaxed);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.living__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: var(--space-md);
+}
+
+.living__tag {
+  font-size: 10px;
+  font-weight: var(--fw-semibold);
+  color: var(--color-sage-light);
+  background: rgba(100, 126, 77, 0.15);
+  border: 1px solid rgba(100, 126, 77, 0.25);
+  padding: 2px 10px;
+  border-radius: var(--radius-pill);
+  letter-spacing: 0.04em;
+  text-transform: lowercase;
+}
+
+.living__empty {
+  color: var(--color-text-muted);
+  font-size: var(--fs-sm);
+  font-style: italic;
+}
+
+/* Open button */
+.living__open-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  margin-top: var(--space-md);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semibold);
+  color: var(--color-sage-light);
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(100, 126, 77, 0.3);
+  background: rgba(100, 126, 77, 0.08);
+  transition: all var(--duration-fast) var(--ease-out);
+  cursor: pointer;
+}
+
+.living__open-btn:hover {
+  background: rgba(100, 126, 77, 0.20);
+  color: var(--color-linen);
+  border-color: var(--color-sage);
+}
+
+
+/* =============================================================
+   CARD 2: Soil (Stats)
+   ============================================================= */
+.soil__stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-md);
+  margin-bottom: var(--space-lg);
+}
+
+.soil__stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.soil__stat-value {
+  font-family: var(--font-heading);
+  font-size: var(--fs-xl);
+  color: var(--color-linen);
+  line-height: 1;
+}
+
+.soil__stat-label {
+  font-size: var(--fs-xs);
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* Health bar */
+.soil__health {
+  margin-top: auto;
+}
+
+.soil__health-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: var(--space-sm);
+}
+
+.soil__health-label {
+  font-size: var(--fs-xs);
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.soil__health-value {
+  font-family: var(--font-heading);
+  font-size: var(--fs-sm);
+  color: var(--color-sage-light);
+}
+
+.soil__health-track {
+  width: 100%;
+  height: 6px;
+  background: rgba(245, 235, 210, 0.08);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+}
+
+.soil__health-fill {
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, var(--color-sage), var(--color-sage-light));
+  transition: width 800ms var(--ease-out);
+  box-shadow: 0 0 8px rgba(100, 126, 77, 0.4);
+}
+
+
+/* =============================================================
+   CARD 3: Activity (Search)
+   ============================================================= */
+.activity__search-wrapper {
+  position: relative;
+  margin-bottom: var(--space-md);
+}
+
+.activity__search-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 16px;
+  height: 16px;
+  opacity: 0.4;
+  pointer-events: none;
+  transition: opacity var(--duration-fast) var(--ease-out);
+}
+
+.activity__search-wrapper:focus-within .activity__search-icon {
+  opacity: 0.8;
+}
+
+.activity__search-input {
+  width: 100%;
+  padding: 10px 14px 10px 36px;
+  font-size: var(--fs-sm);
+  border-radius: var(--radius-pill);
+  background: rgba(30, 53, 38, 0.20);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--color-border);
+}
+
+.activity__search-input:focus {
+  border-color: var(--color-sage);
+  background: rgba(30, 53, 38, 0.30);
+}
+
+.activity__results {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-height: 160px;
+  overflow-y: auto;
+}
+
+.activity__result-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: 8px 12px;
+  font-size: var(--fs-xs);
+  color: var(--color-text-secondary);
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  transition: background var(--duration-fast) var(--ease-out),
+              color var(--duration-fast) var(--ease-out);
+}
+
+.activity__result-item:hover {
+  background: rgba(245, 235, 210, 0.06);
+  color: var(--color-linen);
+}
+
+.activity__result-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--color-sage);
+  flex-shrink: 0;
+  opacity: 0.6;
+}
+
+.activity__result-title {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.activity__result-tag {
+  font-size: 9px;
+  color: var(--color-text-muted);
+  background: rgba(245, 235, 210, 0.06);
+  padding: 1px 6px;
+  border-radius: var(--radius-pill);
+}
+
+.activity__empty {
+  font-size: var(--fs-xs);
+  color: var(--color-text-muted);
+  text-align: center;
+  padding: var(--space-md);
+  font-style: italic;
+}
+
+
+/* =============================================================
+   CARD 4: Daily Sprout (Quote)
+   ============================================================= */
+.sprout__quote {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.sprout__quote-mark {
+  font-family: var(--font-heading);
+  font-size: var(--fs-3xl);
+  color: var(--color-sage);
+  line-height: 0.6;
+  opacity: 0.4;
+  margin-bottom: var(--space-sm);
+  user-select: none;
+}
+
+.sprout__quote-text {
+  font-size: var(--fs-sm);
+  color: var(--color-text-secondary);
+  line-height: var(--lh-relaxed);
+  font-style: italic;
+  margin-bottom: var(--space-md);
+}
+
+.sprout__quote-author {
+  font-size: var(--fs-xs);
+  color: var(--color-text-muted);
+  font-weight: var(--fw-medium);
+}
+
+.sprout__quote-author::before {
+  content: '— ';
+}
+
+
+/* =============================================================
+   CARD 5: Graph Preview
+   ============================================================= */
+.dashboard__card--graph {
+  min-height: 340px;
+  display: flex;
+  flex-direction: column;
+}
+
+.graph-preview {
+  flex: 1;
+  position: relative;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: rgba(30, 53, 38, 0.10);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid var(--color-border);
+  min-height: 200px;
+}
+
+.graph-preview__canvas {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+}
+
+/* Decorative node dots */
+.graph-preview__node {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--color-sage);
+  box-shadow: 0 0 10px rgba(100, 126, 77, 0.5);
+  animation: pulse 3s ease-in-out infinite;
+}
+
+.graph-preview__node--large {
+  width: 12px;
+  height: 12px;
+}
+
+.graph-preview__node--small {
+  width: 7px;
+  height: 7px;
+  opacity: 0.6;
+}
+
+/* SVG lines between nodes */
+.graph-preview__lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.graph-preview__line {
+  stroke: var(--color-sage);
+  stroke-width: 1;
+  opacity: 0.2;
+}
+
+.graph-preview__label {
+  text-align: center;
+  margin-top: var(--space-md);
+}
+
+.graph-preview__count {
+  font-family: var(--font-heading);
+  font-size: var(--fs-lg);
+  color: var(--color-linen);
+}
+
+.graph-preview__sub {
+  font-size: var(--fs-xs);
+  color: var(--color-text-muted);
+}
+
+.graph-preview__link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  margin-top: var(--space-sm);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semibold);
+  color: var(--color-sage-light);
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.graph-preview__link:hover {
+  color: var(--color-linen);
+}
+
+
+/* ── Stagger Animations ─────────────────────────────────────── */
+.dashboard__card--living   { animation-delay: 0ms;   }
+.dashboard__card--soil     { animation-delay: 80ms;  }
+.dashboard__card--activity { animation-delay: 160ms; }
+.dashboard__card--sprout   { animation-delay: 240ms; }
+.dashboard__card--graph    { animation-delay: 120ms; }
+
+
+/* ── Responsive ─────────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .dashboard__grid {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "living   soil"
+      "activity sprout"
+      "graph    graph";
+  }
+
+  .dashboard__card--graph {
+    min-height: 260px;
+  }
+}
+
+@media (max-width: 640px) {
+  .dashboard__grid {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "living"
+      "soil"
+      "activity"
+      "sprout"
+      "graph";
+  }
+
+  .dashboard__greeting-text {
+    font-size: var(--fs-xl);
+  }
+
+  .soil__stats {
+    grid-template-columns: 1fr 1fr;
+  }
+}
